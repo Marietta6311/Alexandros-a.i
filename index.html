@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Αλέξανδρος</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; margin: 0; background-color: #f4f4f9; }
+        #header { background-color: #4a90e2; color: white; padding: 15px; text-align: center; font-size: 1.2em; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        #messages { flex-grow: 1; overflow-y: auto; padding: 20px; }
+        .message { margin-bottom: 15px; padding: 10px 15px; border-radius: 20px; max-width: 80%; word-wrap: break-word; }
+        .user { background-color: #dcf8c6; align-self: flex-end; margin-left: auto; }
+        .bot { background-color: #ffffff; align-self: flex-start; box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
+        #input-area { display: flex; padding: 10px; border-top: 1px solid #ddd; background-color: #fff; }
+        #input-box { flex-grow: 1; border: 1px solid #ccc; border-radius: 20px; padding: 10px 15px; font-size: 1em; }
+        #send-button { background-color: #4a90e2; color: white; border: none; border-radius: 50%; width: 45px; height: 45px; margin-left: 10px; font-size: 1.5em; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="header">Αλέξανδρος AI</div>
+    <div id="messages">
+        <div class="message bot">Γεια σου! Είμαι ο Αλέξανδρος. Πώς μπορώ να βοηθήσω;</div>
+    </div>
+    <div id="input-area">
+        <input type="text" id="input-box" placeholder="Γράψε εδώ...">
+        <button id="send-button">➤</button>
+    </div>
+    <script>
+        const inputBox = document.getElementById('input-box');
+        const sendButton = document.getElementById('send-button');
+        const messagesDiv = document.getElementById('messages');
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', sender);
+            messageDiv.textContent = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleSend() {
+            const userText = inputBox.value.trim();
+            if (userText) {
+                addMessage(userText, 'user');
+                inputBox.value = '';
+                // Placeholder for bot response
+                setTimeout(() => {
+                    addMessage('Αυτή είναι μια προσωρινή απάντηση.', 'bot');
+                }, 1000);
+            }
+        }
+
+        sendButton.addEventListener('click', handleSend);
+        inputBox.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSend();
+            }
+        });
+    </script>
+</body>
+</html>
